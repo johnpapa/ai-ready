@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-11
+
+1.4.0 was versioned in the manifests but never tagged or released, so this is the first release since
+1.3.0 and also ships everything under 1.4.0 below.
+
 ### Changed
 
 - **Score mode reports only what makes a repo ready for agents.** One test for every scored asset: does an agent
@@ -408,7 +413,7 @@ All notable changes to this project will be documented in this file.
   run should be the output of a real run, and regenerating it against `vscode-peacock` is the first job queued
   for the `evals/` harness.
 
-## [1.4.0] — 2026-09-16
+## [1.4.0] — 2026-09-16 (never tagged; shipped in 1.5.0)
 
 The release that made `AGENTS.md` the only file that matters, gave agents a boundary they can't cross
 alone, and stopped the skill from claiming things nobody measured.
