@@ -113,7 +113,6 @@ For existing AI-ready assets, read their current contents and compare against yo
 | `copilot-instructions.md` | Still a short pointer to `AGENTS.md`, or has it drifted into its own copy of the conventions (the duplication failure mode from Step 1d)? |
 | CI workflow | Build/test/lint commands still match the project? New tools added? |
 | Issue templates | Still relevant to the project type? |
-| README Contributing | Links still valid? Commands still correct? |
 
 For each existing asset where you find drift, classify it as **"Could Be Better"** in the report with a specific suggestion (e.g., "AGENTS.md lists Node 18 but `.nvmrc` now says Node 22"). Do not silently skip existing files — always evaluate them.
 

@@ -158,9 +158,9 @@ The project context file for the coding agent. Contains repository structure, bu
 Short files for each tool that looks for its own filename — `.github/copilot-instructions.md`, `CLAUDE.md`,
 `.cursorrules`. Each points at `AGENTS.md` rather than restating it.
 
-### 4b. .mcp.json
+### 4b. .mcp.json (only when needed, unscored)
 
-MCP server configuration connecting AI agents to your project's databases, APIs, and tools. Generated at the repo root (`.mcp.json`). Uses environment variable placeholders for secrets so the config is safe to commit.
+MCP server configuration connecting AI agents to your project's databases, APIs, and tools. Generated at the repo root (`.mcp.json`) only when the repo has one of those dependencies; otherwise the report doesn't mention it. Uses environment variable placeholders for secrets so the config is safe to commit.
 
 ### 4c. Reviewer agents (.github/agents/)
 
@@ -192,25 +192,21 @@ A GitHub Actions workflow for continuous integration. Runs your test suite and l
 
 Structured issue templates that guide contributors (both human and AI) to provide the right information when filing bugs, requesting features, or proposing changes. Well-structured issues lead to better coding agent output.
 
-### 7. README Contributing Section
-
-A contributing guide section for your README (or a standalone CONTRIBUTING.md) that explains how to set up the development environment, run tests, and submit changes. This helps both human contributors and provides additional context for AI tools.
-
 ### 8. Maintenance Matrix
 
 A cross-reference table embedded in `AGENTS.md` that maps "when X changes, update Y." This is one of the most valuable assets — it ensures that when code changes, the related documentation, tests, templates, and CI configuration all stay in sync. See [The Maintenance Matrix](#the-maintenance-matrix) section below for details.
 
 ### 9. Changelog Evaluation
 
-The skill checks whether the repo has a changelog and whether it's healthy. It handles non-standard locations — some projects maintain changelogs in their docs site rather than a root `CHANGELOG.md`. The skill follows pointer files, checks freshness against git tags, and flags stale changelogs. If no changelog exists, it creates one in Keep a Changelog format.
+The skill checks whether the repo has a changelog and whether it's healthy. It handles non-standard locations — some projects maintain changelogs in their docs site rather than a root `CHANGELOG.md`. The skill follows pointer files, checks freshness against git tags, and flags stale changelogs. If no changelog exists, it offers to create one in Keep a Changelog format when generating. The changelog is not scored — it's repo hygiene, not something an agent needs.
 
 ### 10. Documentation Evaluation
 
-The skill checks whether the repo has documentation, identifies the framework (Docsify, Docusaurus, MkDocs, VitePress, etc.), verifies the docs deploy pipeline, and checks that the README links to the docs. If docs exist, their location and conventions are documented in AGENTS.md and the maintenance matrix. If docs don't exist, the skill assesses whether they're needed based on the project type.
+The skill checks whether the repo has documentation, identifies the framework (Docsify, Docusaurus, MkDocs, VitePress, etc.), verifies the docs deploy pipeline, and checks that the README links to the docs. If docs exist, their location and conventions are documented in AGENTS.md and the maintenance matrix. If docs don't exist, the skill assesses whether they're needed based on the project type. Docs aren't scored on their own: recording where they live is part of what makes `AGENTS.md` nailed.
 
 ### 11. AI-Readiness Report
 
-Displays the final readiness report — current score, category breakdown (AI Context, Dev Workflow, Onboarding), what was created or updated, and a projected score. Offers to create a PR with all changes and add the AI-Ready badge to the README. When the skill posts to an issue or PR thread, it includes explicit AI Ready skill attribution (`Assisted by ai-ready`), keeps docs updates aligned to repo standards, and attempts to resolve PR conflicts before asking for manual help.
+Displays the final readiness report — current score, category breakdown (AI Context, Dev Workflow) out of the assets that apply to this repo, what was created or updated, and a projected score. Offers to create a PR with all changes and add the AI-Ready badge to the README. In report-only mode it changes no files, badge included. When the skill posts to an issue or PR thread, it includes explicit AI Ready skill attribution (`Assisted by ai-ready`), keeps docs updates aligned to repo standards, and attempts to resolve PR conflicts before asking for manual help.
 
 ---
 
@@ -277,7 +273,7 @@ Maps the layout of the repository:
 
 ### What's Missing
 
-Based on all of the above, the analysis identifies gaps — which of the 11 assets are missing, incomplete, or could be improved.
+Based on all of the above, the analysis identifies gaps — which of the tracked assets apply, and which of those are missing, incomplete, or could be improved.
 
 ### Customized Output
 

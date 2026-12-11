@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-11
+
+1.4.0 was versioned in the manifests but never tagged or released, so this is the first release since
+1.3.0 and also ships everything under 1.4.0 below.
+
+### Changed
+
+- **Score mode reports only what makes a repo ready for agents.** One test for every scored asset: does an agent
+  read or run it to work correctly in the repo? Issue templates, the changelog and documentation fail it, so
+  they come out of the score, joining `.mcp.json`, `dependabot.yml` and the Contributing section. Tracked assets
+  go from 11 to 8: six 🤖 AI Context, two 🔧 Dev Workflow (CI, PR template). 📖 Onboarding is gone. Where the
+  docs live is now part of what makes `AGENTS.md` nailed.
+- **Assets that don't apply leave the total instead of counting as Missing.** The starter skill (needs three
+  real matrix cascades) and the security skill (needs surface) were already skipped when they didn't apply, but
+  still scored as Missing, so a repo with no security surface could never reach 🏆. Score is now `N of
+  applicable` (6–8), and the medals are fractions: 🥉 under half, 🥈 half, 🥇 three quarters plus `AGENTS.md`
+  nailed, 🏆 all.
+- **`.mcp.json` is only mentioned when the repo needs one.** Step 4b used to say "if missing, generate", so a repo
+  with no database or API dependency could still get a ➕ Create row or an N/A line. Now it's skipped silently.
+- **Report-only mode never changes a file.** Step 11 added the AI-Ready badge to the README even on "score this
+  repo". Unscored extras (issue templates, changelog, `.mcp.json`) are offered only in generate mode, and license,
+  code of conduct and Contributing gaps from GitHub's community health API are no longer reported.
+
+### Removed
+
+- **Step 7 (README Contributing section).** It stopped being scored in the last change; it's human onboarding,
+  not agent context, so the skill no longer generates it either.
+
 ### Fixed
 
 - **Important Rules restated content Step 0 and Step 11 already say, more completely, at the point where it's
@@ -385,7 +413,7 @@ All notable changes to this project will be documented in this file.
   run should be the output of a real run, and regenerating it against `vscode-peacock` is the first job queued
   for the `evals/` harness.
 
-## [1.4.0] — 2026-09-16
+## [1.4.0] — 2026-09-16 (never tagged; shipped in 1.5.0)
 
 The release that made `AGENTS.md` the only file that matters, gave agents a boundary they can't cross
 alone, and stopped the skill from claiming things nobody measured.
