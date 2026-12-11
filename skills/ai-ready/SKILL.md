@@ -20,11 +20,14 @@ Follow these steps in order to analyze the current repository and generate all m
 
 **Skipping assets:** If the user's prompt mentions skipping specific assets, respect those exclusions. Still run the full analysis, but skip generation for the excluded assets.
 
-**Report-only mode:** If the user asks for a report without generating files (e.g., "how ai-ready is this repo?", "score this repo"), run the full analysis (Steps 0–1) and display the report (Step 11) — but skip all generation steps (Steps 2–10).
+**Report-only mode:** If the user asks for a report without generating files (e.g., "how ai-ready is this repo?", "score this repo"), run the full analysis (Steps 0–1) and display the report (Step 11) — but skip all generation steps (Steps 2–10) and the badge. Report-only mode never changes a file.
 
-### The 11 tracked assets
+**Report only what is scored.** Nailed It, Could Be Better and Missing hold the tracked assets below and nothing else. Unscored extras (issue templates, changelog, `.mcp.json`) appear only in generate mode, as ➕ Create rows, and only where they apply. Never list license, code of conduct, Contributing or dependency-bot files.
 
-Assets are grouped into three categories. Count assets with **Nailed It** status for the score.
+### The tracked assets
+
+The test for this list: does an agent read or run it to work correctly in the repo? General repo hygiene does
+not count. Count assets with **Nailed It** status for the score, out of the assets that **apply** — 6 to 8.
 
 **🤖 AI Context** — what AI agents read to understand your repo
 
@@ -34,25 +37,18 @@ Assets are grouped into three categories. Count assets with **Nailed It** status
 | 2 | Per-tool pointer files (`.github/copilot-instructions.md`, `CLAUDE.md`, …) | Step 3 |
 | 3 | Maintenance matrix (in `AGENTS.md`) | Step 2 |
 | 4 | Reviewer agents (`.github/agents/`) | Step 4c |
-| 5 | Starter skill (`.github/skills/`) | Step 4d |
-| 6 | Security skill (`.github/skills/`, when there is surface) | Step 4e |
+| 5 | Starter skill (`.github/skills/`) — applies only with 3+ real matrix cascades | Step 4d |
+| 6 | Security skill (`.github/skills/`) — applies only when there is security surface | Step 4e |
 
-**🔧 Dev Workflow** — what keeps PRs clean and contributors on track
+**🔧 Dev Workflow** — what tells an agent its change is done
 
 | # | Asset | Generated in |
 |---|-------|-------------|
 | 7 | CI workflow (`.github/workflows/ci.yml`) | Step 5 |
-| 8 | Issue templates (`.github/ISSUE_TEMPLATE/`) | Step 6 |
-| 9 | PR template (`.github/PULL_REQUEST_TEMPLATE.md`) | Step 6 |
+| 8 | PR template (`.github/PULL_REQUEST_TEMPLATE.md`) | Step 6 |
 
-**📖 Onboarding** — what helps new contributors get started
-
-| # | Asset | Generated in |
-|---|-------|-------------|
-| 10 | Changelog (`CHANGELOG.md`) | Step 9 |
-| 11 | Documentation (or explicit "not needed" note) | Step 10 |
-
-**Scoring:** 🟩 Nailed It (counted) · 🟨 Could Be Better (not counted) · ⬜ Missing (not counted).
+**Scoring:** 🟩 Nailed It (counted) · 🟨 Could Be Better (not counted) · ⬜ Missing (not counted). An asset that
+does not apply is left out of the total, not reported as Missing — note it once, in one line, with the reason.
 Medals, the two prerequisites that cap them, and what the score may never claim are in
 [references/report-template.md](references/report-template.md) — read it in Step 11.
 
@@ -109,8 +105,8 @@ what Step 2 needs to absorb. Do not rewrite the tool file here; propose the move
 
 ### 1e–1h. Check configuration, changelog, docs, and structure
 
-Detect `CODEOWNERS`, `dependabot.yml`, issue and PR templates, `LICENSE`, a README Contributing section,
-changelog health, and docs setup. Two judgments that are not obvious: a changelog may live in a docs site
+Detect `CODEOWNERS` (it can seed the boundary section in Step 2), issue and PR templates, changelog health, and
+docs setup. Two judgments that are not obvious: a changelog may live in a docs site
 rather than `CHANGELOG.md`, so **follow pointer files before reporting one missing**; and freshness is measured
 against the latest git tag, not the file's date.
 
@@ -118,7 +114,7 @@ against the latest git tag, not the file's date.
 
 Produce a structured findings table combining GitHub context and codebase analysis with file-path evidence. See [references/detection-tables.md](references/detection-tables.md) for the full findings table template.
 
-List which of the 11 assets are missing. For existing assets, compare against analysis and flag drift as "Could Be Better."
+List which tracked assets apply, and which of those are missing. For existing assets, compare against analysis and flag drift as "Could Be Better."
 
 ### 1j. Detect monorepo areas
 
@@ -205,7 +201,8 @@ Templates for both sections, and the definition line that must sit under the bou
 [references/agents-md.md](references/agents-md.md) § Generating the two sections.
 
 **Scoring:** `AGENTS.md` counts as **Nailed It** only when both sections are present, every line in them is
-machine-checkable, and `## Never merges without a human` carries its definition line. An `AGENTS.md` without them is **Could Be Better** — it tells an agent how to work, but
+machine-checkable, `## Never merges without a human` carries its definition line, and it says where the docs
+live (or that there are none — Step 10). An `AGENTS.md` without them is **Could Be Better** — it tells an agent how to work, but
 nothing about what it may finish on its own.
 
 ---
@@ -250,11 +247,13 @@ conventions.
 
 ---
 
-## Step 4b — Generate .mcp.json
+## Step 4b — Generate .mcp.json, only if a dependency needs one
 
-If missing, generate `.mcp.json` at the repo root based on detected dependencies (databases, APIs, cloud platforms, browser automation, DevOps tools). Use `${VAR}` for secrets. Only include servers the project actually needs — do not speculatively add servers.
+Unscored. Only when Step 1 found a dependency an MCP server serves (database, external API, cloud platform,
+browser automation) and `.mcp.json` is missing: generate it at the repo root with `${VAR}` for secrets and only
+the servers the project needs. **Otherwise skip silently** — no row, no N/A line.
 
-If `.vscode/mcp.json` exists, flag it as "Could Be Better" and suggest migrating to `.mcp.json`.
+If `.vscode/mcp.json` exists, add a 💬 Suggest row to migrate it to `.mcp.json`.
 
 ---
 
@@ -348,21 +347,15 @@ If no PR-triggered workflow exists, create `.github/workflows/ci.yml` with: `pul
 
 ---
 
-## Step 6 — Generate issue templates and PR template
+## Step 6 — Generate PR template and issue templates
 
-If missing, create bug report and feature request YAML forms, plus a PR template with description, changes, how-to-test, and checklist (derived from maintenance matrix). Note old-format `.md` templates as "Could Be Better."
-
----
-
-## Step 7 — Update README Contributing section
-
-If README exists but has no Contributing section: link to `CONTRIBUTING.md` if it exists, otherwise add a Contributing section with fork/branch/PR instructions and test commands. Never rewrite the rest of the README.
+If missing, create a PR template with description, changes, how-to-test, and checklist (derived from maintenance matrix). In generate mode, also offer bug report and feature request YAML forms if missing — unscored.
 
 ---
 
 ## Step 9 — Evaluate and improve changelog
 
-If missing, create `CHANGELOG.md` with Keep a Changelog format. If a pointer file, verify the target. If stale, flag with dates. Document non-standard locations in AGENTS.md.
+Unscored. If one exists, add "update the changelog" to the maintenance matrix. In generate mode, if missing, offer to create `CHANGELOG.md` with Keep a Changelog format. If a pointer file, verify the target. If stale, flag with dates. Document non-standard locations in AGENTS.md.
 
 ---
 
@@ -375,7 +368,7 @@ If docs exist, record their location, framework, and conventions in `AGENTS.md` 
 ## Step 11 — Display the AI-Readiness Report
 
 Display the report using the format in [references/report-template.md](references/report-template.md). Include the skill version from frontmatter `metadata.version` at the bottom of the report (e.g., `Assisted by ai-ready v1.0.0`). Then:
-1. Add AI-Ready badge (see report-template.md § 11a)
+1. Add AI-Ready badge (see report-template.md § 11a) — never in report-only mode
 2. Offer to create PR (see report-template.md § 11b)
 
 ---

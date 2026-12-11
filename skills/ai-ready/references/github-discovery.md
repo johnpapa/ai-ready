@@ -56,13 +56,12 @@ These mined conventions go into `AGENTS.md`, where every tool reads them.
 
 ## 0d. Community health gap mapping
 
-GitHub's community health API tells you exactly what's missing. Map it to the assets this skill generates:
+GitHub's community health API tells you what's missing. Only two gaps map to what this skill scores or offers:
 
 | GitHub says missing | Skill generates |
 |-------------------|-----------------|
-| No issue templates | `.github/ISSUE_TEMPLATE/` (Step 6) |
-| No pull request template | `.github/PULL_REQUEST_TEMPLATE.md` (Step 6) |
-| No CONTRIBUTING guide | README Contributing section (Step 7) |
-| No CODE_OF_CONDUCT | Can suggest adding one |
-| No license | Flag in the report |
-| No README | Flag in the report |
+| No pull request template | `.github/PULL_REQUEST_TEMPLATE.md` (Step 6, scored) |
+| No issue templates | `.github/ISSUE_TEMPLATE/` (Step 6, generate mode only, unscored) |
+
+Ignore the rest (CONTRIBUTING, CODE_OF_CONDUCT, license). They are repo hygiene, not AI-readiness — do not
+report them.

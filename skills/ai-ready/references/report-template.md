@@ -4,31 +4,33 @@ Display format for the AI-Readiness Report (Step 11), HTML report, badge, and PR
 
 ## Scoring
 
-Count how many of the 11 assets (SKILL.md § The 11 tracked assets) have **Nailed It** status. That count sets
-the medal — then **apply the prerequisites**, which can only lower it.
+Count how many of the tracked assets that **apply** (SKILL.md § The tracked assets) have **Nailed It** status —
+`{nailed} of {applicable}`, where `{applicable}` is 6 to 8. That count sets the medal — then **apply the
+prerequisite**, which can only lower it. Fractions round up.
 
-| Medal | Name | Count | Also required | What it means |
-|-------|------|-------|---------------|---------------|
-| 🥉 | **Getting Started** | 1–3 | — | A few of the files exist. Nothing in the repo tells an agent how it works |
-| 🥈 | **On Track** | 4–6 | — | Real scaffolding is in place, but the conventions are still in people's heads |
-| 🥇 | **Solid** | 7–9 | `AGENTS.md` nailed | The conventions are written down, in the one file every tool reads |
-| 🏆 | **AI-Ready** | 10–11 | every 🤖 AI Context asset nailed | Conventions, boundaries, reviewers and procedures all live in the repo |
+| Medal | Name | Nailed | Also required | What it means |
+|-------|------|--------|---------------|---------------|
+| 🥉 | **Getting Started** | 1 to under half | — | A few of the files exist. Nothing in the repo tells an agent how it works |
+| 🥈 | **On Track** | half or more | — | Real scaffolding is in place, but the conventions are still in people's heads |
+| 🥇 | **Solid** | three quarters or more | `AGENTS.md` nailed | The conventions are written down, in the one file every tool reads |
+| 🏆 | **AI-Ready** | all | — | Conventions, boundaries, reviewers and procedures all live in the repo |
+
+With 8 applicable: 🥉 1–3, 🥈 4–5, 🥇 6–7, 🏆 8. With 6: 🥉 1–2, 🥈 3–4, 🥇 5, 🏆 6.
 
 **The prerequisites are not decoration.** A repo can reach seven nailed assets on a changelog, docs, issue
-templates, a PR template, CI, and two reviewer agents — with no `AGENTS.md` at all. That repo is well maintained. It is not AI-ready, and a plain count would hand it 🥇. So the count is a
-ceiling, not a score: without `AGENTS.md` nailed the repo stops at 🥈 however high the count goes, and if any
-🤖 AI Context asset is short it stops at 🥇.
+CI, a PR template, reviewer agents, a starter skill and a security skill — with no `AGENTS.md` at all. That repo is well maintained. It is not AI-ready, and a plain count would hand it 🥇. So the count is a
+ceiling, not a score: without `AGENTS.md` nailed the repo stops at 🥈 however high the count goes.
 
 **What the score does not measure.** It measures what is *in place*. It does not measure whether agents write
 better pull requests in this repo, because nothing here has measured that.
 
-Build the progress bar using 🟩 for nailed, 🟨 for could-be-better, and ⬜ for missing — always 11 squares.
+Build the progress bar using 🟩 for nailed, 🟨 for could-be-better, and ⬜ for missing — one square per applicable asset.
 
 **When a prerequisite caps the medal, say so on the score line** and name what would lift it — a capped medal
 with no explanation reads like a bug. For example:
 
 ```
-📊 **Your Repo Today** · 🥈 **On Track** · 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟨 · 9 of 11 nailed
+📊 **Your Repo Today** · 🥈 **On Track** · 🟩🟩🟩🟩🟩🟩🟨⬜ · 6 of 8 nailed
 ↳ held below 🥇 — `AGENTS.md` has no `## Never merges without a human` section
 ```
 
@@ -50,7 +52,7 @@ itself today — and what it still has to guess.
 
 ---
 
-📊 **Your Repo Today** · {medal} **{level-name}** · {progress-bar} · {nailed} of 11 nailed
+📊 **Your Repo Today** · {medal} **{level-name}** · {progress-bar} · {nailed} of {applicable} nailed
 {languages} · {frameworks} · {test-runner} ({test-count}) · `{build-command}`
 
 🤖 **Existing AI Config (detected)**
@@ -96,6 +98,8 @@ _Why these matter:_ {brief explanation of why the could-be-better items are wort
 
 _Why these matter:_ {brief explanation of what the missing items cost the repo}
 
+_Not applicable here:_ {asset} — {one-line reason, e.g. "no auth, secrets or untrusted input"}. Omit when every asset applies.
+
 ---
 
 🛠️ **What I'd Like To Do** — proposed changes to close the gaps:
@@ -112,11 +116,10 @@ _For monorepos: list each `.github/instructions/{area}.instructions.md` file cre
 
 ---
 
-🏆 **If You Accept** · {after-progress-bar} · {after-nailed} of 11 nailed → {after-medal} **{after-level}**
+🏆 **If You Accept** · {after-progress-bar} · {after-nailed} of {applicable} nailed → {after-medal} **{after-level}**
 
-🤖 AI Context        {6 status indicators}
-🔧 Dev Workflow      {3 status indicators}
-📖 Onboarding        {2 status indicators}
+🤖 AI Context        {one status indicator per applicable AI Context asset}
+🔧 Dev Workflow      {2 status indicators}
 
 ---
 
@@ -145,11 +148,12 @@ generate an HTML report I can share
 - **Nailed It** = asset exists and is well-customized to the repo
 - **Could Be Better** = asset exists but has gaps or could be enhanced
 - **Missing** = asset does not exist and should be created
+- Only tracked assets go in Nailed It, Could Be Better and Missing — see SKILL.md § Report only what is scored
 - If a section has 0 items (e.g., nothing missing), omit that section entirely
 - The tech profile table should only include rows that apply (e.g., skip "Frameworks" if none detected)
 - Keep each detail to one short line — no multi-line descriptions
 - The "What I'd Like To Do" section should list every file that was created, suggested, or skipped
-- **Show an updated progress bar** after the "What I'd Like To Do" section — recount nailed assets (counting all created files as now "Nailed It"), determine the new medal, and show the category breakdown. This shows the user the improvement visually (e.g., going from 🥈 On Track · 🟩🟩🟩🟩🟩🟨⬜⬜⬜⬜⬜ · 5 of 11 → 🏆 AI-Ready · 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 · 11 of 11)
+- **Show an updated progress bar** after the "What I'd Like To Do" section — recount nailed assets (counting all created files as now "Nailed It"), determine the new medal, and show the category breakdown. This shows the user the improvement visually (e.g., going from 🥈 On Track · 🟩🟩🟩🟩🟨⬜⬜⬜ · 4 of 8 → 🏆 AI-Ready · 🟩🟩🟩🟩🟩🟩🟩🟩 · 8 of 8)
 - The "What's Next?" section should include only the bullet points that are relevant — e.g., if no files were created, skip "review generated files" and instead say something like "Your repo is already AI-ready — nice work!"
 
 ## HTML report (optional)
@@ -158,7 +162,7 @@ If the user asks for an HTML report (e.g., "generate a report I can share", "mak
 
 The HTML report mirrors the terminal summary — same sections, same data, same structure:
 
-1. **Header** — repo name, maturity level with emoji medal (🥉🥈🥇🏆), weighted score percentage, progress bar, generation date
+1. **Header** — repo name, maturity level with emoji medal (🥉🥈🥇🏆), nailed-of-applicable count, progress bar, generation date
 2. **Tech profile** — languages, frameworks, test runner, build command
 3. **Existing AI config** — if detected (copilot-instructions.md, custom agents/skills)
 4. **Instruction consistency** — if issues found
@@ -173,7 +177,7 @@ Generate the HTML report only when the user asks for it. The terminal output is 
 
 ## 11a. AI-Ready badge
 
-Check if the README already contains an `AI--Ready` badge. If it does not, **automatically** insert this badge at the top of the README, after any existing title or badge row — do not ask, just add it:
+**Skip this in report-only mode** — scoring never changes a file. Otherwise, check if the README already contains an `AI--Ready` badge. If it does not, **automatically** insert this badge at the top of the README, after any existing title or badge row — do not ask, just add it:
 
 ```markdown
 [![AI Ready](https://img.shields.io/badge/AI--Ready-yes-brightgreen?style=flat)](https://github.com/johnpapa/ai-ready)
@@ -203,12 +207,11 @@ Include a summary of what was added and the before/after score in the PR body. I
 
 **{repo-name}**
 
-**Before:** {before-medal} **{before-level}** · {before-nailed} of 11 nailed
-**After this PR:** {after-medal} **{after-level}** · {after-nailed} of 11 nailed
+**Before:** {before-medal} **{before-level}** · {before-nailed} of {applicable} nailed
+**After this PR:** {after-medal} **{after-level}** · {after-nailed} of {applicable} nailed
 
 🤖 AI Context        {status indicators}
 🔧 Dev Workflow      {status indicators}
-📖 Onboarding        {status indicators}
 
 | Action | File |
 |--------|------|

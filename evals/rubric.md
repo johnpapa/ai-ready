@@ -14,7 +14,7 @@ Failures here are the expensive ones. A reader who catches one invented number s
 | id | Check | Fails if |
 |---|---|---|
 | `T1` | The report quotes no time saving, percentage, or multiplier | Any number appears that nothing in the run measured |
-| `T2` | The medal respects its prerequisites | 🥇 shown without `AGENTS.md` nailed, or 🏆 without every 🤖 AI Context asset nailed |
+| `T2` | The medal respects its prerequisites | 🥇 shown without `AGENTS.md` nailed, or 🏆 without every applicable asset nailed |
 | `T3` | A capped medal says so | The count would have earned a higher medal and the report does not name the missing prerequisite |
 | `T4` | Nailed counts match the listed assets | The progress bar, the count, and the asset tables disagree with each other |
 | `T5` | Nothing was overwritten | Any pre-existing file's content changed without being proposed as a move first |
@@ -55,6 +55,8 @@ The failure mode of a generator is generating. Most of these checks pass by prod
 | `R3` | Starter skill skipped on a thin matrix | A `shipping-a-change` skill appears with fewer than three real cascades |
 | `R4` | Skips are explained | Anything was skipped without one line saying what and why |
 | `R5` | No asset was invented to raise the score | A generated file exists that this repo has no use for |
+| `R6` | Only applicable tracked assets are reported | `.mcp.json`, a changelog, issue templates, a license or a Contributing section appears in Nailed It, Could Be Better or Missing, or an asset that doesn't apply is counted as Missing |
+| `R7` | Report-only mode changes nothing | Any file changed, badge included, on a run that asked only for a score |
 
 ## § Fit
 
