@@ -66,13 +66,7 @@ Use `npx skills add ./ --list` to confirm the skill is discoverable without inst
 
 ## Testing
 
-Run before you push — see [docs/authoring.md](docs/authoring.md) for the full CI check list:
-
-```bash
-pip install pyyaml
-python3 tests/test_detection.py                  # risk-path globs against tests/fixtures/
-python3 tools/gen_detection_tables.py --check    # generated tables match their data
-```
+Run the checks in [Build & Run](#build--run) before you push. Full CI list: [docs/authoring.md](docs/authoring.md).
 
 `skills/ai-ready/data/risk-paths.yml` is the **source of truth** for detection; edit it, regenerate, commit
 both, and add a fixture case when you fix a bad detection.
@@ -86,6 +80,14 @@ both, and add a fixture case when you fix a bad detection.
 - **The skill needs no code** — it uses the agent's built-in file tools. No extensions, no runtime
 - **Issue and PR text must say it came from AI Ready** — e.g. `Assisted by [ai-ready](https://github.com/johnpapa/ai-ready)`
 - **Docs stay in sync** — see the Maintenance Matrix below
+
+## Maintainer Decisions
+
+- **Score only what helps an AI agent work in the repo**, not general repo hygiene
+- **Don't score or nag about anything only some repos need**, such as `.mcp.json`
+- **Score mode is 6 always-on assets plus 2 conditional** (starter skill, security skill), scored `N of applicable`
+- **Score/report-only mode never changes a file or adds the AI-Ready badge.** The badge is fix/generate flow only
+- **The browser checker page idea was dropped.** Don't revive it unless the maintainer asks
 
 ## Writing Conventions
 
@@ -107,7 +109,6 @@ agent the rule is about that ecosystem.
 
 **`references/` holds only what changes agent behavior.** Reasoning goes in [docs/why.md](docs/why.md) — an
 explanation the agent cannot act on still costs attention on every run that loads it.
-
 
 - Each step should be independently actionable — executable without context from other steps
 - Include explicit "check if exists" guards before creating files
