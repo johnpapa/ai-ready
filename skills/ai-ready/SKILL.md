@@ -248,7 +248,8 @@ drift in the report and let the user decide (see *Do No Harm*).
 
 **Monorepo:** each nested `AGENTS.md` from Step 2 needs pointers too, because some tools never look for it. Beside
 it, add a `CLAUDE.md` pointer if the root has one. For Copilot, add `.github/instructions/{area-name}.instructions.md`
-with an `applyTo` pattern for the area. Both hold only the pointer, worded "for this area"; the conventions stay in `<area>/AGENTS.md`.
+with an `applyTo` pattern for the area. Both hold only the pointer, worded "for this area"; the conventions stay in
+`<area>/AGENTS.md`.
 
 ---
 
