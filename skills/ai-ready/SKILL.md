@@ -88,7 +88,8 @@ as having no CI because its only workflow is a stale-bot.
 ### 1d. Check existing AI configuration
 
 Check for: `AGENTS.md`, `.github/copilot-instructions.md`, `CLAUDE.md`, `.cursorrules`, `.cursor/rules/`,
-`.github/skills/`, `.github/agents/`, `.github/extensions/`, `.devcontainer/`.
+`.github/instructions/`, `.github/skills/`, `.github/agents/`, `.github/extensions/`, `.devcontainer/`, and any
+nested `AGENTS.md` or `CLAUDE.md`.
 
 **Two failure modes, and the second is the common one.** `AGENTS.md` is canonical; every other instruction
 file should be a short pointer to it.
@@ -125,6 +126,9 @@ If workspace config found, list areas with name, path glob, and primary stack. F
 ## Step 2 — Generate AGENTS.md
 
 If missing, create `AGENTS.md` at the repo root. If it exists, compare against analysis and flag drift.
+
+**Monorepo:** also create `<area>/AGENTS.md` for each area from Step 1j whose commands or conventions differ from the
+root. It holds only what differs; the root file keeps what is true everywhere. Skip an area where nothing differs.
 
 `AGENTS.md` is the **canonical entry point** for how this repo works — the one file every tool reads, and the
 one place a given convention is stated. That is not the same as putting everything in it. Read
@@ -232,7 +236,8 @@ The conventions for this repository live in [`AGENTS.md`](<relative path>). Read
 |---|---|
 | `.github/copilot-instructions.md` | `../AGENTS.md` |
 | `CLAUDE.md`, `.cursorrules` (repo root) | `./AGENTS.md` |
-| `.github/instructions/*.instructions.md` | `../../AGENTS.md` |
+| `<area>/CLAUDE.md` | `./AGENTS.md` |
+| `.github/instructions/{area-name}.instructions.md` | `../../<area>/AGENTS.md` |
 
 **Copilot is the one exception worth a little more.** Copilot auto-loads `.github/copilot-instructions.md` into
 context, so anything genuinely Copilot-specific (and *only* that) may follow the pointer line in the same file.
@@ -241,9 +246,10 @@ Never restate conventions that already live in `AGENTS.md`.
 **Never duplicate.** If an existing tool file restates `AGENTS.md`, do not silently rewrite it — flag it as
 drift in the report and let the user decide (see *Do No Harm*).
 
-**Monorepo:** Create `.github/instructions/{area-name}.instructions.md` with `applyTo` patterns for areas with
-different stacks. These may carry real content, since they are scoped to paths rather than duplicating the root
-conventions.
+**Monorepo:** each nested `AGENTS.md` from Step 2 needs pointers too, because some tools never look for it. Beside
+it, add a `CLAUDE.md` pointer if the root has one. For Copilot, add `.github/instructions/{area-name}.instructions.md`
+with an `applyTo` pattern for the area. Both hold only the pointer, worded "for this area"; the conventions stay in
+`<area>/AGENTS.md`.
 
 ---
 

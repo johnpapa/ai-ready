@@ -112,7 +112,7 @@ _Not applicable here:_ {asset} — {one-line reason, e.g. "no auth, secrets or u
 | 💬 Suggest | {suggestion} |
 | ✅ Skip | {count} files already in great shape |
 
-_For monorepos: list each `.github/instructions/{area}.instructions.md` file created as a separate ➕ Create row._
+_For monorepos: list each `{area}/AGENTS.md` created as a separate ➕ Create row, and name its pointer files in the same row._
 
 ---
 

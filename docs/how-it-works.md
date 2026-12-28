@@ -158,6 +158,9 @@ The project context file for the coding agent. Contains repository structure, bu
 Short files for each tool that looks for its own filename — `.github/copilot-instructions.md`, `CLAUDE.md`,
 `.cursorrules`. Each points at `AGENTS.md` rather than restating it.
 
+In a monorepo, each area with its own conventions gets a nested `AGENTS.md`, with a `CLAUDE.md` and a Copilot
+`.instructions.md` file that point at it.
+
 ### 4b. .mcp.json (only when needed, unscored)
 
 MCP server configuration connecting AI agents to your project's databases, APIs, and tools. Generated at the repo root (`.mcp.json`) only when the repo has one of those dependencies; otherwise the report doesn't mention it. Uses environment variable placeholders for secrets so the config is safe to commit.
