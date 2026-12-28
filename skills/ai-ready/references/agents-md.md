@@ -44,6 +44,12 @@ is the intended way to scale: OpenAI's main repository carries dozens of them.
 So for a monorepo, per-area conventions belong in `packages/<area>/AGENTS.md`, not in a growing root file. The
 root keeps only what is true everywhere.
 
+An area file is short: its own build and test commands if they differ, and conventions that hold only there.
+`## Done means` and `## Never merges without a human` stay in the root file, unless an area has its own.
+
+**A tool can miss a nested file.** By default, Claude Code skips every `AGENTS.md` when the repo root has a
+`CLAUDE.md`, and Copilot code review reads only the root one. That is why Step 3 adds pointers for each area.
+
 ## Report this honestly
 
 If the repo's existing `AGENTS.md` is well past the 20–30 line target, say so with the number and name the

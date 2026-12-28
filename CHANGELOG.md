@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Monorepo areas get a nested `AGENTS.md`, not a Copilot-only file.** The skill said area conventions belong in
+  `<area>/AGENTS.md`, but Step 3 wrote them into `.github/instructions/*.instructions.md`, which only Copilot reads.
+  Step 2 now creates the nested file, and Step 3 adds short pointers to it for Claude Code and Copilot. The score is
+  unchanged. Reported by [@qveys](https://github.com/qveys) in
+  [#64](https://github.com/johnpapa/ai-ready/issues/64).
+
 ## [1.5.0] — 2026-12-11
 
 1.4.0 was versioned in the manifests but never tagged or released, so this is the first release since
