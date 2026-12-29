@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] — 2026-12-29
+
 ### Fixed
 
 - **Monorepo areas get a nested `AGENTS.md`, not a Copilot-only file.** The skill said area conventions belong in
